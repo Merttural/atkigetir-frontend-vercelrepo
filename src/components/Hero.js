@@ -121,14 +121,9 @@ export default function Hero() {
           </motion.div>
           
           {/* Başlık */}
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.6 }}
-            className="text-[1.45rem] leading-snug sm:text-4xl md:text-5xl lg:text-6xl xl:text-6xl font-bold text-white mb-2 sm:mb-4 tracking-tight px-1"
-          >
+          <h1 className="text-[1.45rem] leading-snug sm:text-4xl md:text-5xl lg:text-6xl xl:text-6xl font-bold text-white mb-2 sm:mb-4 tracking-tight px-1">
             Firmanıza Özel Atkı ve Bere Üretimi
-          </motion.h1>
+          </h1>
 
           {/* Alt Başlık */}
           <motion.p

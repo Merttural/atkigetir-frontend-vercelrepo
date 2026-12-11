@@ -17,9 +17,12 @@ export default function SEO({
 }) {
   const siteName = 'Atkigetir';
   const siteDescription = 'Türkiye\'nin en kaliteli atkı, bere, forma ve bayrak ürünleri. Kişiye özel tasarım, hızlı kargo, güvenli alışveriş.';
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://atkigetir.com';
-  
-  const fullTitle = title ? `${title} | ${siteName}` : `${siteName} | Kaliteli Atkı ve Bere Ürünleri`;
+  const baseUrl = (process.env.NEXT_PUBLIC_BASE_URL || 'https://www.atkigetir.com').replace(/\/$/, '');
+  const fullTitle = title
+    ? (title.toLocaleLowerCase('tr-TR').includes(siteName.toLocaleLowerCase('tr-TR'))
+        ? title
+        : `${title} | ${siteName}`)
+    : `${siteName} | Kaliteli Atkı ve Bere Ürünleri`;
   const fullDescription = description || siteDescription;
   const fullUrl = url ? `${baseUrl}${url}` : baseUrl;
   const fullImage = image ? (image.startsWith('http') ? image : `${baseUrl}${image}`) : `${baseUrl}/images/atkigetir-logo.png`;
@@ -45,7 +48,8 @@ export default function SEO({
       "availableLanguage": ["Turkish"]
     },
     "sameAs": [
-      // Sosyal medya linkleriniz varsa buraya ekleyin
+      "https://www.facebook.com/atkigetir/",
+      "https://www.instagram.com/atkigetir/"
     ]
   };
 

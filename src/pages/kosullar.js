@@ -1,12 +1,12 @@
-import { useEffect } from 'react';
-import { useRouter } from 'next/router';
+export async function getServerSideProps() {
+  return {
+    redirect: {
+      destination: '/terms',
+      permanent: true,
+    },
+  };
+}
 
 export default function KosullarRedirect() {
-  const router = useRouter();
-
-  useEffect(() => {
-    router.replace('/terms');
-  }, [router]);
-
   return null;
-} 
+}

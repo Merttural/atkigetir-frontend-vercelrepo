@@ -249,20 +249,6 @@ export default function ModernHomePage() {
     return counts;
   }, [allProducts]);
 
-  if (loading) {
-    return (
-      <div className="py-12 bg-[#F8FAFC] min-h-screen">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="mb-8">
-            <div className="h-10 bg-slate-200 rounded-lg w-64 mb-4 animate-pulse" />
-            <div className="h-6 bg-slate-200 rounded-lg w-96 animate-pulse" />
-          </div>
-          <ProductGridSkeleton count={8} />
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className="min-h-screen relative">
       <div className="max-w-[1920px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 py-6 sm:py-8 lg:py-12">
@@ -331,7 +317,9 @@ export default function ModernHomePage() {
               </div>
             )}
 
-            {filteredProducts.length > 0 ? (
+            {loading ? (
+              <ProductGridSkeleton count={8} />
+            ) : filteredProducts.length > 0 ? (
               <>
                 <div className="grid grid-cols-2 gap-3 sm:gap-4 md:gap-6 lg:grid-cols-3 lg:gap-8 mb-8">
                   {filteredProducts.map((product, index) => (

@@ -1,58 +1,55 @@
 import { fetchAllProducts } from '@/utils/supabaseProducts';
 
 function generateSiteMap(products) {
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://atkigetir.com';
-  const currentDate = new Date().toISOString().split('T')[0];
+  const baseUrl = (process.env.NEXT_PUBLIC_BASE_URL || 'https://www.atkigetir.com').replace(/\/$/, '');
+  const loc = (path) => {
+    const href = new URL(path, `${baseUrl}/`).href;
+    return href.replace(/&/g, '&amp;');
+  };
 
   return `<?xml version="1.0" encoding="UTF-8"?>
    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
            xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
      <!-- Ana Sayfa -->
      <url>
-       <loc>${baseUrl}</loc>
-       <lastmod>${currentDate}</lastmod>
+       <loc>${loc('/')}</loc>
        <changefreq>daily</changefreq>
        <priority>1.0</priority>
      </url>
      
      <!-- Kategori Sayfaları -->
      <url>
-       <loc>${baseUrl}/urunler</loc>
-       <lastmod>${currentDate}</lastmod>
+       <loc>${loc('/urunler')}</loc>
        <changefreq>daily</changefreq>
        <priority>0.9</priority>
      </url>
      
      <url>
-       <loc>${baseUrl}/urunler/atki</loc>
-       <lastmod>${currentDate}</lastmod>
+       <loc>${loc('/urunler/atki')}</loc>
        <changefreq>daily</changefreq>
        <priority>0.9</priority>
      </url>
      
      <url>
-       <loc>${baseUrl}/urunler/bere</loc>
-       <lastmod>${currentDate}</lastmod>
+       <loc>${loc('/urunler/bere')}</loc>
        <changefreq>weekly</changefreq>
        <priority>0.8</priority>
      </url>
      
      <url>
-       <loc>${baseUrl}/urunler/forma</loc>
-       <lastmod>${currentDate}</lastmod>
+       <loc>${loc('/urunler/forma')}</loc>
        <changefreq>weekly</changefreq>
        <priority>0.8</priority>
      </url>
      
      <url>
-       <loc>${baseUrl}/urunler/bayrak</loc>
-       <lastmod>${currentDate}</lastmod>
+       <loc>${loc('/urunler/bayrak')}</loc>
        <changefreq>weekly</changefreq>
        <priority>0.8</priority>
      </url>
      
      ${products.map((product) => {
-       const productUrl = `${baseUrl}/products/${product.slug || product.id}`;
+       const productUrl = loc(`/products/${product.slug || product.id}`);
        const imageUrl = product.image_url || product.image || '';
        const fullImageUrl = imageUrl.startsWith('http') 
          ? imageUrl 
@@ -63,7 +60,6 @@ function generateSiteMap(products) {
        return `
      <url>
        <loc>${productUrl}</loc>
-       <lastmod>${currentDate}</lastmod>
        <changefreq>weekly</changefreq>
        <priority>0.8</priority>
        ${imageUrl ? `
@@ -78,144 +74,136 @@ function generateSiteMap(products) {
      
      <!-- Blog ve İçerik Sayfaları -->
      <url>
-       <loc>${baseUrl}/blog</loc>
-       <lastmod>${currentDate}</lastmod>
+       <loc>${loc('/blog')}</loc>
        <changefreq>weekly</changefreq>
        <priority>0.7</priority>
      </url>
      
      <url>
-       <loc>${baseUrl}/blog/2024-trend-atki-modelleri</loc>
-       <lastmod>${currentDate}</lastmod>
+       <loc>${loc('/blog/2024-trend-atki-modelleri')}</loc>
        <changefreq>monthly</changefreq>
        <priority>0.8</priority>
      </url>
      
      <url>
-       <loc>${baseUrl}/blog/atki-seciminde-dikkat-edilecekler</loc>
-       <lastmod>${currentDate}</lastmod>
+       <loc>${loc('/blog/atki-seciminde-dikkat-edilecekler')}</loc>
        <changefreq>monthly</changefreq>
        <priority>0.8</priority>
      </url>
 
      <url>
-       <loc>${baseUrl}/blog/2026-kis-sezonu-atki-rehberi</loc>
-       <lastmod>${currentDate}</lastmod>
+       <loc>${loc('/blog/2026-kis-sezonu-atki-rehberi')}</loc>
        <changefreq>monthly</changefreq>
        <priority>0.8</priority>
      </url>
 
      <url>
-       <loc>${baseUrl}/blog/taraftar-atkisi-secimi</loc>
-       <lastmod>${currentDate}</lastmod>
+       <loc>${loc('/blog/taraftar-atkisi-secimi')}</loc>
        <changefreq>monthly</changefreq>
        <priority>0.8</priority>
      </url>
 
      <url>
-       <loc>${baseUrl}/blog/kis-aylarinda-atki-kullanimi</loc>
-       <lastmod>${currentDate}</lastmod>
+       <loc>${loc('/blog/kis-aylarinda-atki-kullanimi')}</loc>
        <changefreq>monthly</changefreq>
        <priority>0.6</priority>
      </url>
 
      <url>
-       <loc>${baseUrl}/blog/atki-bakimi-ve-temizligi</loc>
-       <lastmod>${currentDate}</lastmod>
+       <loc>${loc('/blog/atki-bakimi-ve-temizligi')}</loc>
        <changefreq>monthly</changefreq>
        <priority>0.6</priority>
      </url>
 
      <url>
-       <loc>${baseUrl}/blog/taraftar-atkisi-tasarim-trendleri</loc>
-       <lastmod>${currentDate}</lastmod>
+       <loc>${loc('/blog/taraftar-atkisi-tasarim-trendleri')}</loc>
        <changefreq>monthly</changefreq>
        <priority>0.6</priority>
      </url>
 
      <url>
-       <loc>${baseUrl}/blog/kurumsal-atki-uretim-rehberi</loc>
-       <lastmod>${currentDate}</lastmod>
+       <loc>${loc('/blog/kurumsal-atki-uretim-rehberi')}</loc>
        <changefreq>monthly</changefreq>
        <priority>0.6</priority>
      </url>
 
      <url>
-       <loc>${baseUrl}/blog/bere-modelleri-secim-rehberi</loc>
-       <lastmod>${currentDate}</lastmod>
+       <loc>${loc('/blog/bere-modelleri-secim-rehberi')}</loc>
        <changefreq>monthly</changefreq>
        <priority>0.6</priority>
      </url>
 
      <url>
-       <loc>${baseUrl}/blog/bayrak-uretim-kullanim-alanlari</loc>
-       <lastmod>${currentDate}</lastmod>
+       <loc>${loc('/blog/bayrak-uretim-kullanim-alanlari')}</loc>
        <changefreq>monthly</changefreq>
        <priority>0.6</priority>
      </url>
 
      <url>
-       <loc>${baseUrl}/blog/toplan-atki-siparisi-avantajlar</loc>
-       <lastmod>${currentDate}</lastmod>
+       <loc>${loc('/blog/toplan-atki-siparisi-avantajlar')}</loc>
        <changefreq>monthly</changefreq>
        <priority>0.6</priority>
      </url>
 
      <url>
-       <loc>${baseUrl}/blog/ozel-tasarim-atki-uretim</loc>
-       <lastmod>${currentDate}</lastmod>
+       <loc>${loc('/blog/ozel-tasarim-atki-uretim')}</loc>
        <changefreq>monthly</changefreq>
        <priority>0.6</priority>
      </url>
      
      <!-- Newsletter ve Partnerlik -->
      <url>
-       <loc>${baseUrl}/newsletter</loc>
-       <lastmod>${currentDate}</lastmod>
+       <loc>${loc('/newsletter')}</loc>
        <changefreq>monthly</changefreq>
        <priority>0.6</priority>
      </url>
      
      <url>
-       <loc>${baseUrl}/partnerlik</loc>
-       <lastmod>${currentDate}</lastmod>
+       <loc>${loc('/partnerlik')}</loc>
        <changefreq>monthly</changefreq>
        <priority>0.7</priority>
      </url>
      
      <url>
-       <loc>${baseUrl}/sss</loc>
-       <lastmod>${currentDate}</lastmod>
+       <loc>${loc('/sss')}</loc>
        <changefreq>monthly</changefreq>
        <priority>0.6</priority>
      </url>
      
      <!-- Kurumsal Sayfalar -->
      <url>
-       <loc>${baseUrl}/hakkimizda</loc>
-       <lastmod>${currentDate}</lastmod>
+       <loc>${loc('/hakkimizda')}</loc>
        <changefreq>monthly</changefreq>
        <priority>0.7</priority>
      </url>
      
      <url>
-       <loc>${baseUrl}/iletisim</loc>
-       <lastmod>${currentDate}</lastmod>
+       <loc>${loc('/iletisim')}</loc>
        <changefreq>monthly</changefreq>
        <priority>0.6</priority>
      </url>
      
      <!-- Yasal Sayfalar -->
      <url>
-       <loc>${baseUrl}/kosullar</loc>
-       <lastmod>${currentDate}</lastmod>
+       <loc>${loc('/terms')}</loc>
        <changefreq>yearly</changefreq>
        <priority>0.3</priority>
      </url>
      
      <url>
-       <loc>${baseUrl}/gizlilik</loc>
-       <lastmod>${currentDate}</lastmod>
+       <loc>${loc('/privacy')}</loc>
+       <changefreq>yearly</changefreq>
+       <priority>0.3</priority>
+     </url>
+
+     <url>
+       <loc>${loc('/kvkk')}</loc>
+       <changefreq>yearly</changefreq>
+       <priority>0.3</priority>
+     </url>
+
+     <url>
+       <loc>${loc('/cerez-politikasi')}</loc>
        <changefreq>yearly</changefreq>
        <priority>0.3</priority>
      </url>

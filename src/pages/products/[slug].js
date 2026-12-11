@@ -57,7 +57,8 @@ export async function getStaticProps({ params }) {
     
     if (!isSupabaseReady()) {
       return {
-        notFound: true
+        notFound: true,
+        revalidate: 60
       };
     }
 
@@ -67,7 +68,8 @@ export async function getStaticProps({ params }) {
 
     if (!product) {
       return {
-        notFound: true
+        notFound: true,
+        revalidate: 60
       };
     }
     
@@ -80,7 +82,8 @@ export async function getStaticProps({ params }) {
   } catch (error) {
     console.error('getStaticProps error:', error);
     return {
-      notFound: true
+      notFound: true,
+      revalidate: 60
     };
   }
 }
@@ -194,9 +197,6 @@ export default function ProductDetail({ product: initialProduct }) {
     window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
   };
 
-  const priceValidUntil = new Date();
-  priceValidUntil.setFullYear(priceValidUntil.getFullYear() + 1);
-  const priceValidUntilDate = priceValidUntil.toISOString().slice(0, 10);
   const categoryKey = String(product?.category || '').toLocaleLowerCase('tr-TR');
   const categorySlug = {
     'atkı': 'atki',
@@ -233,7 +233,7 @@ export default function ProductDetail({ product: initialProduct }) {
   return (
     <>
       <SEO
-        title={`${product.name} | ${product.category} Fiyatları ve Özellikleri - Atkigetir`}
+        title={`${product.name} | ${product.category} Özellikleri ve Sipariş`}
         description={`${product.name} - ${product.category} kategorisinde kaliteli ürün. ${product.description ? product.description.substring(0, 120) : 'Kişiye özel tasarım, hızlı kargo, güvenli alışveriş. İstanbul merkezli üretim.'} Ücretsiz kargo fırsatı!`}
         keywords={`${product.name}, ${product.category}, ${product.category} fiyatları, kaliteli ${product.category.toLowerCase()}, kişiye özel tasarım, istanbul ${product.category.toLowerCase()}, ${product.category.toLowerCase()} siparişi, ${product.category.toLowerCase()} modelleri, ucuz ${product.category.toLowerCase()}, ${product.category.toLowerCase()} üreticisi`}
         image={allImages[0] || getProductImageUrl(product.image_url || product.image)}
@@ -251,66 +251,27 @@ export default function ProductDetail({ product: initialProduct }) {
             "brand": { 
               "@type": "Brand", 
               "name": "Atkigetir",
-              "url": process.env.NEXT_PUBLIC_BASE_URL || "https://atkigetir.com"
+              "url": process.env.NEXT_PUBLIC_BASE_URL || "https://www.atkigetir.com"
             },
             "category": product.category,
             "manufacturer": {
               "@type": "Organization",
               "name": "Atkigetir",
-              "url": process.env.NEXT_PUBLIC_BASE_URL || "https://atkigetir.com"
+              "url": process.env.NEXT_PUBLIC_BASE_URL || "https://www.atkigetir.com"
             },
             "offers": {
               "@type": "Offer",
-              "priceCurrency": "TRY",
-              "price": product.price || 0,
-              "priceValidUntil": priceValidUntilDate,
-              "availability": (product.stock || 0) > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
-              "url": `${process.env.NEXT_PUBLIC_BASE_URL || 'https://atkigetir.com'}/products/${product.slug || product._id || product.id}`,
+              "availability": product.stockStatus === 'yok'
+                ? "https://schema.org/OutOfStock"
+                : "https://schema.org/PreOrder",
+              "url": `${process.env.NEXT_PUBLIC_BASE_URL || 'https://www.atkigetir.com'}/products/${product.slug || product._id || product.id}`,
               "seller": {
                 "@type": "Organization",
                 "name": "Atkigetir",
-                "url": process.env.NEXT_PUBLIC_BASE_URL || "https://atkigetir.com"
-              },
-              "shippingDetails": {
-                "@type": "OfferShippingDetails",
-                "shippingRate": {
-                  "@type": "MonetaryAmount",
-                  "value": "0",
-                  "currency": "TRY"
-                },
-                "deliveryTime": {
-                  "@type": "ShippingDeliveryTime",
-                  "businessDays": {
-                    "@type": "OpeningHoursSpecification",
-                    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
-                  },
-                  "cutoffTime": "14:00"
-                }
+                "url": process.env.NEXT_PUBLIC_BASE_URL || "https://www.atkigetir.com"
               },
               "itemCondition": "https://schema.org/NewCondition"
             },
-            "aggregateRating": {
-              "@type": "AggregateRating",
-              "ratingValue": "4.8",
-              "reviewCount": "127",
-              "bestRating": "5",
-              "worstRating": "1"
-            },
-            "review": [
-              {
-                "@type": "Review",
-                "reviewRating": {
-                  "@type": "Rating",
-                  "ratingValue": "5",
-                  "bestRating": "5"
-                },
-                "author": {
-                  "@type": "Person",
-                  "name": "Müşteri"
-                },
-                "reviewBody": "Çok kaliteli ve hızlı teslimat. Kesinlikle tavsiye ederim."
-              }
-            ],
             "additionalProperty": [
               {
                 "@type": "PropertyValue",

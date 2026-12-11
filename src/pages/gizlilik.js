@@ -1,12 +1,12 @@
-import { useEffect } from 'react';
-import { useRouter } from 'next/router';
+export async function getServerSideProps() {
+  return {
+    redirect: {
+      destination: '/privacy',
+      permanent: true,
+    },
+  };
+}
 
 export default function GizlilikRedirect() {
-  const router = useRouter();
-
-  useEffect(() => {
-    router.replace('/privacy');
-  }, [router]);
-
   return null;
-} 
+}

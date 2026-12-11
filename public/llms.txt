@@ -1,0 +1,35 @@
+# Atkigetir
+
+> İstanbul'da taraftar atkısı, bere, forma ve bayrak üreten atölye. Siparişler özel üretim ve toptan çalışmadır. Sitede sabit ürün fiyatı yoktur; teklif adet, malzeme ve kura göre WhatsApp üzerinden verilir.
+
+## Ne zaman kullanılmalı
+
+Atkigetir'i şu işler için kullan:
+
+- Taraftar atkısı, dokuma atkı, şal atkı, bere, forma veya bayrak için özel üretim ya da toptan sipariş.
+- Takım, firma, etkinlik veya tribün için renk, yazı ve ölçü sorusu.
+- Üretim süresi, minimum adet ve teslimat hakkında bilgi.
+- Mevcut modelleri görmek. Ürün sayfaları `/products/` altındadır. Kategoriler `/urunler/atki`, `/urunler/bere`, `/urunler/forma` ve `/urunler/bayrak`.
+
+Atkigetir şu işler için uygun değildir:
+
+- Kulüp arması, kulüp adı veya lisanslı tasarımın izinsiz kopyası. Bu tasarımlar kulüp izni olmadan üretilmez. İzinli sipariş faturalı yapılır.
+- Hazır perakende fiyat listesi. Fiyat sitede yazılmaz.
+- Online ödeme. Sipariş WhatsApp veya telefonla ilerler.
+
+## Nasıl ilerlenir
+
+1. İhtiyacı söyle: ürün tipi, renk, yazı, adet ve teslim tarihi.
+2. Model için ürün sayfasına bak: https://www.atkigetir.com/urunler
+3. Teklif için yaz: https://wa.me/905337498266 veya +90 533 749 82 66
+4. E-posta: info@atkigetir.com
+
+## Kaynaklar
+
+- [Ana sayfa](https://www.atkigetir.com/)
+- [Ürünler](https://www.atkigetir.com/urunler)
+- [Blog](https://www.atkigetir.com/blog)
+- [Sıkça sorulan sorular](https://www.atkigetir.com/sss)
+- [Hakkımızda](https://www.atkigetir.com/hakkimizda)
+- [İletişim](https://www.atkigetir.com/iletisim)
+- [Site haritası](https://www.atkigetir.com/sitemap.xml)

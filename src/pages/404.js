@@ -7,9 +7,10 @@ export default function Custom404() {
   return (
     <>
       <SEO
-        title="Sayfa Bulunamadı - Atkigetir"
+        title="Sayfa Bulunamadı"
         description="Aradığınız sayfa bulunamadı. Atkigetir ana sayfasına dönün."
         url="/404"
+        noindex
       />
       
       <div className="bg-[#F8FAFC] min-h-screen flex items-center justify-center py-12 px-4">

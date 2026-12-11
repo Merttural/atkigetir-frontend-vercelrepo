@@ -3,7 +3,8 @@ import Head from 'next/head';
 import { ChevronRight, Home } from 'lucide-react';
 
 export default function Breadcrumbs({ items = [] }) {
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://atkigetir.com';
+  const baseUrl = (process.env.NEXT_PUBLIC_BASE_URL || 'https://www.atkigetir.com').replace(/\/$/, '');
+  const trail = items.filter((item, index) => !(index === 0 && item.href === '/'));
   
   // BreadcrumbList Schema.org structured data
   const breadcrumbSchema = {
@@ -16,7 +17,7 @@ export default function Breadcrumbs({ items = [] }) {
         "name": "Anasayfa",
         "item": baseUrl
       },
-      ...items.map((item, index) => ({
+      ...trail.map((item, index) => ({
         "@type": "ListItem",
         "position": index + 2,
         "name": item.name,
@@ -44,10 +45,10 @@ export default function Breadcrumbs({ items = [] }) {
               <Home className="w-4 h-4" />
             </Link>
           </li>
-          {items.map((item, index) => (
+          {trail.map((item, index) => (
             <li key={item.href || index} className="flex items-center gap-2">
               <ChevronRight className="w-4 h-4 text-slate-400" />
-              {index === items.length - 1 ? (
+              {index === trail.length - 1 ? (
                 <span className="text-[#0F172A] font-medium">{item.name}</span>
               ) : (
                 <Link

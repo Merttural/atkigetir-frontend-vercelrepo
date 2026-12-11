@@ -43,7 +43,6 @@ export function getHomePageStructuredData() {
       "image": `${baseUrl}/images/atkigetir-logo.png`,
       "url": baseUrl,
       "telephone": "+90-533-749-82-66",
-      "priceRange": "$$",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "İstanbul",
@@ -157,9 +156,8 @@ export function getProductStructuredData(products) {
     },
     "offers": {
       "@type": "Offer",
-      "url": `${process.env.NEXT_PUBLIC_BASE_URL || 'https://atkigetir.com'}/products/${product.slug || product.id}`,
-      "priceCurrency": "TRY",
-      "availability": "https://schema.org/InStock",
+      "url": `${process.env.NEXT_PUBLIC_BASE_URL || 'https://www.atkigetir.com'}/products/${product.slug || product.id}`,
+      "availability": "https://schema.org/PreOrder",
       "seller": {
         "@type": "Organization",
         "name": "Atkigetir"
