@@ -32,25 +32,24 @@ const CompanyLocationMap = dynamic(() => import('@/components/CompanyLocationMap
 export async function getStaticProps() {
   try {
     // Server-side Supabase client kullan
-    const { createServerAnonClient, isSupabaseReady } = await import('@/lib/supabase/server');
+    const { isSupabaseReady } = await import('@/lib/supabase/server');
     
     // Supabase yapılandırılmamışsa sample products döndür
     if (!isSupabaseReady()) {
       return {
         props: {
-          initialProducts: getSampleProducts()
+          initialProducts: getSampleProducts().map(({ price, ...product }) => product)
         },
         revalidate: 60
       };
     }
 
-    // fetchAllProducts fonksiyonunu kullan (tüm kategorilerden ürünleri çeker)
-    const { fetchAllProducts } = await import('@/utils/supabaseProducts');
-    const products = await fetchAllProducts();
+    const { loadPublicProducts } = await import('@/utils/supabaseProducts');
+    const products = await loadPublicProducts();
 
     return {
       props: {
-        initialProducts: products.length > 0 ? products : getSampleProducts()
+        initialProducts: products.length > 0 ? products : getSampleProducts().map(({ price, ...product }) => product)
       },
       revalidate: 60 // 60 saniyede bir yenile (ISR)
     };
@@ -58,7 +57,7 @@ export async function getStaticProps() {
     console.error('getStaticProps error:', error);
     return {
       props: {
-        initialProducts: getSampleProducts()
+        initialProducts: getSampleProducts().map(({ price, ...product }) => product)
       },
       revalidate: 60
     };

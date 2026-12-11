@@ -72,6 +72,26 @@ const mapProductFromSupabase = (item, category) => {
   };
 };
 
+function withoutPublicPrice(value) {
+  if (Array.isArray(value)) return value.map(withoutPublicPrice);
+  if (!value || typeof value !== 'object') return value;
+  const copy = { ...value };
+  delete copy.price;
+  return copy;
+}
+
+export async function loadPublicProducts(category) {
+  try {
+    const products = category
+      ? await fetchProductsByCategory(category)
+      : await fetchAllProducts();
+    return withoutPublicPrice(JSON.parse(JSON.stringify(products || [])));
+  } catch (error) {
+    console.error('loadPublicProducts error:', error);
+    return [];
+  }
+}
+
 // Tüm ürünleri getir (tüm kategorilerden)
 export const fetchAllProducts = async () => {
   if (!isSupabaseReady()) {

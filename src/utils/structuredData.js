@@ -4,36 +4,9 @@
  */
 
 export function getHomePageStructuredData() {
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://atkigetir.com';
+  const baseUrl = (process.env.NEXT_PUBLIC_BASE_URL || 'https://www.atkigetir.com').replace(/\/$/, '');
   
   return [
-    // Organization Schema
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Atkigetir",
-      "url": baseUrl,
-      "logo": `${baseUrl}/images/atkigetir-logo.png`,
-      "description": "Türkiye'nin önde gelen taraftar atkısı ve bayrak üreticisi. Özel üretim, toptan fiyat, hızlı teslimat.",
-      "foundingDate": "1999",
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "telephone": "+90-533-749-82-66",
-        "contactType": "customer service",
-        "areaServed": "TR",
-        "availableLanguage": ["Turkish"]
-      },
-      "sameAs": [
-        "https://www.facebook.com/atkigetir/",
-        "https://www.instagram.com/atkigetir/"
-      ],
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "İstanbul",
-        "addressCountry": "TR"
-      }
-    },
-    
     // LocalBusiness Schema
     {
       "@context": "https://schema.org",
@@ -95,36 +68,6 @@ export function getHomePageStructuredData() {
         ]
       }
     },
-    
-    // WebSite Schema
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Atkigetir",
-      "url": baseUrl,
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": {
-          "@type": "EntryPoint",
-          "urlTemplate": `${baseUrl}/urunler?search={search_term_string}`
-        },
-        "query-input": "required name=search_term_string"
-      }
-    },
-    
-    // BreadcrumbList Schema
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Anasayfa",
-          "item": baseUrl
-        }
-      ]
-    }
   ];
 }
 
@@ -149,7 +92,7 @@ export function getProductStructuredData(products) {
     "@type": "Product",
     "name": product.name,
     "description": product.description || `${product.name} - Özel üretim taraftar atkısı`,
-    "image": product.image || product.image_url || "https://atkigetir.com/images/placeholder.svg",
+    "image": product.image || product.image_url || "https://www.atkigetir.com/images/placeholder.svg",
     "brand": {
       "@type": "Brand",
       "name": "Atkigetir"

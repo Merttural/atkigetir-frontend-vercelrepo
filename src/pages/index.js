@@ -1,6 +1,6 @@
 import dynamic from 'next/dynamic';
 import SEO from "@/components/SEO";
-import { getHomePageStructuredData } from "@/utils/structuredData";
+import { getHomePageStructuredData, getProductStructuredData } from "@/utils/structuredData";
 
 // Lazy load heavy components
 const ModernHomePage = dynamic(() => import("@/components/ModernHomePage"), {
@@ -13,17 +13,23 @@ const ModernHomePage = dynamic(() => import("@/components/ModernHomePage"), {
 });
 
 export async function getStaticProps() {
-  const structuredData = getHomePageStructuredData();
+  const { loadPublicProducts } = await import('@/utils/supabaseProducts');
+  const initialProducts = await loadPublicProducts();
+  const structuredData = [
+    ...getHomePageStructuredData(),
+    ...getProductStructuredData(initialProducts),
+  ];
   
   return {
     props: {
-      structuredData
+      structuredData,
+      initialProducts
     },
     revalidate: 60 // ISR - 60 saniyede bir yenile
   };
 }
 
-export default function HomePage({ structuredData }) {
+export default function HomePage({ structuredData, initialProducts }) {
   return (
     <>
       <SEO
@@ -35,7 +41,7 @@ export default function HomePage({ structuredData }) {
         type="website"
         structuredData={structuredData}
       />
-      <ModernHomePage />
+      <ModernHomePage initialProducts={initialProducts} />
     </>
   );
 }

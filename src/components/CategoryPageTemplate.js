@@ -17,11 +17,11 @@ export default function CategoryPageTemplate({
   seoDescription,
   seoKeywords,
   pageTitle,
-  pageDescription
+  pageDescription,
+  initialProducts = []
 }) {
-  const [products, setProducts] = useState([]);
-  const [filteredProducts, setFilteredProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [products, setProducts] = useState(initialProducts);
+  const [loading, setLoading] = useState(initialProducts.length === 0);
   const [error, setError] = useState(null);
   const { selectedCategory, setSelectedCategory, searchTerm } = useFilter();
   const [filters, setFilters] = useState({
@@ -51,10 +51,10 @@ export default function CategoryPageTemplate({
       }
     };
 
-    loadProducts();
-  }, []);
+    if (initialProducts.length === 0) loadProducts();
+  }, [initialProducts.length]);
 
-  useEffect(() => {
+  const filteredProducts = useMemo(() => {
     let filtered = [...products];
 
     // Kategori filtresi
@@ -97,12 +97,12 @@ export default function CategoryPageTemplate({
       });
     }
 
-    setFilteredProducts(filtered);
+    return filtered;
   }, [products, categoryName, selectedCategory, searchTerm, filters]);
 
   const categories = ['Tümü', ...Array.from(new Set(products.map(p => p.category).filter(Boolean)))];
 
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://atkigetir.com';
+  const baseUrl = (process.env.NEXT_PUBLIC_BASE_URL || 'https://www.atkigetir.com').replace(/\/$/, '');
   
   // ItemList Schema for category pages - useMemo ile optimize edildi
   const itemListSchema = useMemo(() => {

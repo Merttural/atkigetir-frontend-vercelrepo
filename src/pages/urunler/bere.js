@@ -1,8 +1,17 @@
 import CategoryPageTemplate from '@/components/CategoryPageTemplate';
 
-export default function BerePage() {
+export async function getStaticProps() {
+  const { loadPublicProducts } = await import('@/utils/supabaseProducts');
+  return {
+    props: { initialProducts: await loadPublicProducts('Bere') },
+    revalidate: 60,
+  };
+}
+
+export default function BerePage({ initialProducts }) {
   return (
     <CategoryPageTemplate
+      initialProducts={initialProducts}
       categoryName="bere"
       categorySlug="bere"
       seoTitle="Bere Ürünleri | Kaliteli Örgü ve Modern Tasarım Bereler - Atkigetir"

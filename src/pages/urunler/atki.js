@@ -1,8 +1,17 @@
 import CategoryPageTemplate from '@/components/CategoryPageTemplate';
 
-export default function AtkiPage() {
+export async function getStaticProps() {
+  const { loadPublicProducts } = await import('@/utils/supabaseProducts');
+  return {
+    props: { initialProducts: await loadPublicProducts('Atkı') },
+    revalidate: 60,
+  };
+}
+
+export default function AtkiPage({ initialProducts }) {
   return (
     <CategoryPageTemplate
+      initialProducts={initialProducts}
       categoryName="atkı"
       categorySlug="atki"
       seoTitle="Atkı Modelleri ve Özel Üretim 2026"

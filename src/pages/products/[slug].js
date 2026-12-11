@@ -73,9 +73,12 @@ export async function getStaticProps({ params }) {
       };
     }
     
+    const publicProduct = JSON.parse(JSON.stringify(product));
+    delete publicProduct.price;
+
     return {
       props: {
-        product: product
+        product: publicProduct
       },
       revalidate: 60 // 60 saniyede bir yenile
     };

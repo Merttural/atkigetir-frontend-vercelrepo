@@ -1,8 +1,17 @@
 import CategoryPageTemplate from '@/components/CategoryPageTemplate';
 
-export default function FormaPage() {
+export async function getStaticProps() {
+  const { loadPublicProducts } = await import('@/utils/supabaseProducts');
+  return {
+    props: { initialProducts: await loadPublicProducts('Forma') },
+    revalidate: 60,
+  };
+}
+
+export default function FormaPage({ initialProducts }) {
   return (
     <CategoryPageTemplate
+      initialProducts={initialProducts}
       categoryName="forma"
       categorySlug="forma"
       seoTitle="Forma Ürünleri | Spor Formaları ve Özel Tasarım Kıyafetler - Atkigetir"

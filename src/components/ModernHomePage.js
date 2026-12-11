@@ -46,14 +46,14 @@ const CompanyLocationMap = dynamic(() => import('./CompanyLocationMap'), {
 const INITIAL_PRODUCTS_COUNT = 20;
 const PRODUCTS_PER_LOAD = 10;
 
-export default function ModernHomePage() {
-  const [allProducts, setAllProducts] = useState([]);
-  const [shuffledProducts, setShuffledProducts] = useState([]);
-  const [displayedProducts, setDisplayedProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
+export default function ModernHomePage({ initialProducts = [] }) {
+  const [allProducts, setAllProducts] = useState(initialProducts);
+  const [shuffledProducts, setShuffledProducts] = useState(initialProducts);
+  const [displayedProducts, setDisplayedProducts] = useState(initialProducts.slice(0, INITIAL_PRODUCTS_COUNT));
+  const [loading, setLoading] = useState(initialProducts.length === 0);
   const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState(null);
-  const [hasMore, setHasMore] = useState(true);
+  const [hasMore, setHasMore] = useState(initialProducts.length > INITIAL_PRODUCTS_COUNT);
   const { selectedCategory, setSelectedCategory, searchTerm } = useFilter();
   const [filters, setFilters] = useState({
     productionType: [],
@@ -116,8 +116,8 @@ export default function ModernHomePage() {
       }
     };
 
-    loadProducts();
-  }, []);
+    if (initialProducts.length === 0) loadProducts();
+  }, [initialProducts.length]);
 
   // Daha fazla ürün yükle
   const loadMoreProducts = useCallback(() => {
